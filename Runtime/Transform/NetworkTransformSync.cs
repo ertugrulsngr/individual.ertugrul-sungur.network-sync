@@ -68,11 +68,23 @@ namespace NetworkSync.Transform
             base.OnDespawning();
         }
 
+        /// <summary>On authority, binds the anchor from the parent the object already has at spawn.</summary>
+        protected override void OnSpawned()
+        {
+            base.OnSpawned();
+            BindAnchorFromParent(NetworkObject.CurrentParent);
+        }
+
         /// <summary>On authority, binds the anchor to the new parent (or clears it when unparented).</summary>
         public override void OnNetworkObjectParentChanged(NetworkObject parentNetworkObject)
         {
             base.OnNetworkObjectParentChanged(parentNetworkObject);
+            BindAnchorFromParent(parentNetworkObject);
+        }
 
+        /// <summary>On authority, binds <see cref="Anchor"/> to <paramref name="parentNetworkObject"/> when auto-anchor is enabled.</summary>
+        private void BindAnchorFromParent(NetworkObject parentNetworkObject)
+        {
             if (!AutoAnchorFromParent || !IsLocalAuthority) return;
 
             Anchor = parentNetworkObject != null

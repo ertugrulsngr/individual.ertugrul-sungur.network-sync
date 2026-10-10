@@ -137,6 +137,34 @@ namespace NetworkSync.Editor
             }
             EditorGUILayout.EndFoldoutHeaderGroup();
 
+            DrawPropertiesExcluding(serializedObject,
+                "m_Script",
+                nameof(NetworkTransformSync.TicksPerSend),
+                nameof(NetworkTransformSync.BufferCapacity),
+                nameof(NetworkTransformSync.SendStage),
+                nameof(NetworkTransformSync.InterpolationStage),
+                nameof(NetworkTransformSync.SyncPositionX),
+                nameof(NetworkTransformSync.SyncPositionY),
+                nameof(NetworkTransformSync.SyncPositionZ),
+                nameof(NetworkTransformSync.SyncScaleX),
+                nameof(NetworkTransformSync.SyncScaleY),
+                nameof(NetworkTransformSync.SyncScaleZ),
+                nameof(NetworkTransformSync.SyncRotation),
+                nameof(NetworkTransformSync.CompressRotation),
+                nameof(NetworkTransformSync.AutoAnchorFromParent),
+                nameof(NetworkTransformSync.RelativePosition),
+                nameof(NetworkTransformSync.RelativeRotation),
+                nameof(NetworkTransformSync.RelativeScale),
+                nameof(NetworkTransformSync.PositionThreshold),
+                nameof(NetworkTransformSync.RotationAngleThreshold),
+                nameof(NetworkTransformSync.ScaleThreshold),
+                nameof(NetworkTransformSync.SmoothPosition),
+                nameof(NetworkTransformSync.PositionSmoothTime),
+                nameof(NetworkTransformSync.SmoothRotation),
+                nameof(NetworkTransformSync.RotationSmoothTime),
+                nameof(NetworkTransformSync.SmoothScale),
+                nameof(NetworkTransformSync.ScaleSmoothTime));
+
             serializedObject.ApplyModifiedProperties();
         }
 
