@@ -99,10 +99,14 @@ namespace NetworkSync.Core
             SendState();
         }
 
-        /// <summary>True when enough ticks have elapsed since the last send.</summary>
+        /// <summary>
+        /// True when enough ticks have elapsed since the last send, or when the tick went back: a client's clock can
+        /// jump back after a stall, and waiting for it to pass the last sent tick again would stop sending until then.
+        /// </summary>
         protected virtual bool ShouldSendOnTick(int tick)
         {
             if (_lastSentTick == int.MinValue) return true;
+            if (tick < _lastSentTick) return true;
 
             return tick - _lastSentTick >= Mathf.Max(1, TicksPerSend);
         }
